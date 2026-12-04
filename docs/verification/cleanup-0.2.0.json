@@ -1,0 +1,88 @@
+{
+    "remaining_targets":  0,
+    "status":  "PASS",
+    "files_removed":  16,
+    "files":  [
+                  {
+                      "path":  "build\\lib\\sai\\backends.py",
+                      "bytes":  4429,
+                      "sha256":  "7C4AB294CED44FFDD9D6E5E5C29B87AE1DD3DFC8979883CC270FB604EE9D6FFC"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\chat.py",
+                      "bytes":  5688,
+                      "sha256":  "E6DA9970264D3D4409E16C774680CFC894AA37A44ABAC1C9DD645ED8BA38E793"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\cli.py",
+                      "bytes":  8468,
+                      "sha256":  "76188240DE1ED26837FB4F5AADCF9DA497222E66746D2E43879C3C39ED61657D"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\context.py",
+                      "bytes":  6527,
+                      "sha256":  "DB585B5F3A3AE0F7D98C7C7AEE18CC193236D3CB64D786D84F1F02EF2E182EAF"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\demo.py",
+                      "bytes":  1790,
+                      "sha256":  "ECB0908011DF7C02A74CA3AAABF034AD37EDF5E5D7B62B7EA79EA74CE9D89226"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\engine.py",
+                      "bytes":  8369,
+                      "sha256":  "D22F511CDBF81EB99174A13FF02C9FE80A1B3B17ADF84E453FD1BCA1D8CF098C"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\hooks.py",
+                      "bytes":  7500,
+                      "sha256":  "4CE199AA45A82DB8DFCD38580DBF503E41E1528010460F44AF6D3BDFDCE5CA31"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\onboarding.py",
+                      "bytes":  5436,
+                      "sha256":  "7B4FB411440AB52F694DF0006FC1F104628E002ADF94DFE161520C400A376060"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\store.py",
+                      "bytes":  19282,
+                      "sha256":  "CDCDE00C19A118F267AB3D7F2A71D682F5D40C083E3E618BEB8711AF09DD2934"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\__init__.py",
+                      "bytes":  82,
+                      "sha256":  "E8339AC67ABA1E1C8FE951C2491E4AA8514AFE23BD28FEA300CA4195170EF3DF"
+                  },
+                  {
+                      "path":  "build\\lib\\sai\\__main__.py",
+                      "bytes":  48,
+                      "sha256":  "935A1C1166B0C1EA35A82256345000BF2C73DED718D77773BC27A71ECCE28F7D"
+                  },
+                  {
+                      "path":  "sai_companion.egg-info\\dependency_links.txt",
+                      "bytes":  1,
+                      "sha256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+                  },
+                  {
+                      "path":  "sai_companion.egg-info\\entry_points.txt",
+                      "bytes":  37,
+                      "sha256":  "A5AE322F82F939323E51909D63939E63698D6F20DB080CB3811D52DC073DC8A3"
+                  },
+                  {
+                      "path":  "sai_companion.egg-info\\PKG-INFO",
+                      "bytes":  11818,
+                      "sha256":  "5904B17AF55CEDFB113D4F92D16101C5110EBF984F1139DD93DEA06D4270D762"
+                  },
+                  {
+                      "path":  "sai_companion.egg-info\\SOURCES.txt",
+                      "bytes":  681,
+                      "sha256":  "CACC8B0CE59E30B87E172EEDD025185315D9A1812C09DA8ADF17338853D581B4"
+                  },
+                  {
+                      "path":  "sai_companion.egg-info\\top_level.txt",
+                      "bytes":  4,
+                      "sha256":  "2AF7FED33D2C65841B2EE33AB5AD7CDC43B30F7EE4DD565B447FA1EC75E7B51D"
+                  }
+              ],
+    "scope":  "Only this release workspace build/egg-info; source copies hash-compared; no recursive deletion"
+}

@@ -2,6 +2,8 @@
 
 ## 0.2.0 continuity and working relationships
 
+- [Publication verification](publication-0.2.0-20261205-031504.json): public v0.2.0 pilot, exact source tag, four successful CI jobs and anonymous wheel hash verified. [Local installation](local-install-0.2.0.json) confirms tested code with existing data/OFF preserved; [cleanup](cleanup-0.2.0.json) records removal of task-generated build files.
+
 - Final reviewed suite: **92 PASS**. The nine added regressions cover legacy replay, cross-character command output, OFF/error cache recovery, Windows CRLF, internal native-call pollution, atomic history/day-note commit, relationship progression, forgotten-day context filtering and date rollover display.
 - Final [installed package](package-0.2.0.json) and [native continuity check](continuity-0.2.0-20261205-031125.json) both PASS for wheel SHA256 `085df5f95fb04896020c177079516afeb174a00ba0fafd8202e853a5cb30d385`. The corrected timestamp fixture is recalled as December 4; the model keeps warm language while stating the numerical deficit, and real native input count increases by four.
 

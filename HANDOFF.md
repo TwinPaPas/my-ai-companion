@@ -2,8 +2,12 @@
 
 # SAI 0.2.0 upgrade — 2026-12-05 (KST)
 
+- **Published and installed:** https://github.com/TwinPaPas/my-ai-companion/releases/tag/v0.2.0 (pilot), release source `8230e7ae89f6f835b3fa3adc1b6eca9326470753`. All four Windows/Ubuntu × Python 3.11/3.13 CI jobs succeeded: https://github.com/TwinPaPas/my-ai-companion/actions/runs/47395357520.
+- `docs/verification/publication-0.2.0-20261205-031504.json` verifies the public release, exact tag SHA, CI and anonymously downloaded wheel hash. Wheel retained in `C:\ai_sai\dist`; installed modules match it. `local-install-0.2.0.json` confirms the live database matches its pre-upgrade backup and OFF remains preserved.
+- `cleanup-0.2.0.json`: 16 task-created build/egg-info files removed after validating known paths/source hashes; both generated directories absent. Managed workspace remains host-owned. Original local performance evidence is still untracked and unchanged.
+
 - Owner requested version upgrade/publication, then specified hook conversation accumulation, inspectable/deletable daily memories, free-text profiles, combined work/relationship roles, starting scores and compact context. Later clarification requires natural continuity, with warmth and rigorous disagreement together; no volunteered acting disclaimer or unsolicited mode/timing decision.
-- Implementation and the review correction pass are recorded in `docs/progress-0.2.0.md`. Local suite: 92 PASS. Final installed package and actual Claude native continuity/OFF checks PASS for wheel SHA256 `085df5f95fb04896020c177079516afeb174a00ba0fafd8202e853a5cb30d385`; publication evidence is recorded separately once confirmed.
+- Implementation and the review correction pass are recorded in `docs/progress-0.2.0.md`. Local suite: 92 PASS. Final installed package and actual Claude native continuity/OFF checks PASS for wheel SHA256 `085df5f95fb04896020c177079516afeb174a00ba0fafd8202e853a5cb30d385`.
 - First native-Claude sample retrieved a timestamp-controlled prior-day note, counted actual native inputs, retained warmth while rejecting false arithmetic, and answered an identity question as AI. This is a limited synthetic sample, not elapsed-day retention or a guarantee of tone.
 - Daily note deletion suppresses same-date recreation and excludes that date's standalone history from future model context, while retaining the local archive. OFF, schema-1 data and explicit memories are preserved. Native Codex activation remains unverified.
 - The live installation initially contained an existing character in OFF state. The update preserves that saved choice and does not assign new personal profile values or initial intimacy.

@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-12-04T18:15:04.325504+00:00",
+  "status": "PASS",
+  "source_sha": "8230e7ae89f6f835b3fa3adc1b6eca9326470753",
+  "artifacts": [
+    {
+      "name": "sai_companion-0.2.0-py3-none-any.whl",
+      "sha256": "085df5f95fb04896020c177079516afeb174a00ba0fafd8202e853a5cb30d385",
+      "bytes": 31608,
+      "public_download": true
+    }
+  ],
+  "release_url": "https://github.com/TwinPaPas/my-ai-companion/releases/tag/v0.2.0",
+  "ci": {
+    "url": "https://github.com/TwinPaPas/my-ai-companion/actions/runs/47395357520",
+    "jobs": [
+      {
+        "name": "test (windows-latest, 3.13)",
+        "conclusion": "success"
+      },
+      {
+        "name": "test (ubuntu-latest, 3.13)",
+        "conclusion": "success"
+      },
+      {
+        "name": "test (ubuntu-latest, 3.11)",
+        "conclusion": "success"
+      },
+      {
+        "name": "test (windows-latest, 3.11)",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "download_count_note": "Verification downloads are maintainer activity, not adoption."
+}
