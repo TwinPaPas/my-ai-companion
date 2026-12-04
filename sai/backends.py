@@ -45,12 +45,13 @@ def build_command(host, executable=None):
     return [executable, "--print", "--output-format", "json", "--no-session-persistence", "--tools", ""]
 
 
-def run_command(command, prompt, timeout=120):
+def run_command(command, prompt, timeout=120, internal=False):
     flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     try:
         completed = subprocess.run(command, input=prompt, capture_output=True, text=True,
                                    encoding="utf-8", errors="replace", timeout=timeout,
-                                   shell=False, creationflags=flags)
+                                   shell=False, creationflags=flags,
+                                   env=dict(os.environ, SAI_INTERNAL_CALL="1") if internal else None)
     except subprocess.TimeoutExpired as exc:
         raise RuntimeError(f"Model CLI timed out after {timeout}s; no reply was saved") from exc
     except OSError as exc:
@@ -92,4 +93,4 @@ class CLIBackend:
         self.host, self.timeout = host, timeout
 
     def generate(self, prompt):
-        return extract_reply(self.host, run_command(build_command(self.host), prompt, self.timeout))
+        return extract_reply(self.host, run_command(build_command(self.host), prompt, self.timeout, internal=True))

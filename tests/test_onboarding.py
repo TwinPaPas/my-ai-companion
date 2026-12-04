@@ -34,7 +34,7 @@ class OnboardingTests(unittest.TestCase):
         return code, output.getvalue()
 
     def test_new_character_reaches_real_chat_loop_and_saves_reply(self):
-        code, output = self.start(["Ari", "", "", "noodles", "cucumber", "Hello", "/quit"],
+        code, output = self.start(["Ari", "", "", "noodles", "cucumber", "", "", "", "", "", "", "", "Hello", "/quit"],
                                   replies=['{"action":"talk","detail":""}', "Hey, good to see you."])
         self.assertEqual(code, 0, output)
         state = self.store.status()
@@ -78,7 +78,7 @@ class OnboardingTests(unittest.TestCase):
         self.assertFalse((Path(self.tmp.name) / "state.db").exists())
 
     def test_invalid_answers_reprompt_before_creating_custom_character(self):
-        code, output = self.start(["x" * 61, "Ari", "bad", "4", "", "An old study partner", "99", "2", "", "", "/quit"])
+        code, output = self.start(["x" * 61, "Ari", "bad", "4", "", "An old study partner", "2", "", "", "", "", "", "", "", "bad", "", "", "/quit"])
         self.assertEqual(code, 0, output)
         state = self.store.status()
         self.assertEqual((state["role"], state["temperament"], state["backstory"]), ("custom", "warm", "An old study partner"))
@@ -91,7 +91,7 @@ class OnboardingTests(unittest.TestCase):
         self.assertFalse((Path(self.tmp.name) / "state.db").exists())
 
     def test_two_available_backends_are_selected_before_setup(self):
-        code, output = self.start(["2", "Ari", "", "", "", "", "/quit"], backend=None)
+        code, output = self.start(["2", "Ari", "", "", "", "", "", "", "", "", "", "", "", "/quit"], backend=None)
         self.assertEqual(code, 0, output)
         self.assertIn("codex", output)
         self.assertEqual(len(self.store.list()), 1)

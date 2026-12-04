@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "installed_source_matches_wheel": true,
+  "python_modules_checked": 11,
+  "saved_mode": "OFF",
+  "database_logical_sha256": "6518c7283db1d124d6a56f79d52ebaa091da1320a20b15cc6fe35d192f5d7445",
+  "database_matches_pre_upgrade_backup": true,
+  "host_settings_changed": false
+}

@@ -1,5 +1,11 @@
 # 기존 AI CLI 연동
 
+0.2.0부터 ON 상태의 일반 hook 입력이 자동 집계되고, 입력 발췌를 담은 하루 기록이 생깁니다. `/sai status`·`/sai memories`로 수치와 내용·ID를 확인하고 `/sai forget ID`로 삭제합니다. 오늘 기록을 삭제하면 같은 로컬 날짜에는 재생성하지 않습니다. 별도 모델 호출은 없으며 집계는 입력 제출 기준입니다.
+
+`prompt_id`·`turn_id`·`event_id`가 있으면 세션별 중복을 막습니다. ID가 없으면 재전송과 새 입력을 구별할 수 없어 전달 횟수를 셉니다. 알려진 자동 알림과 slash command는 제외하지만 모든 host 자동 입력을 식별할 수는 없습니다. 새 세션·재개·압축과 프로필·명시 기억·감정 변화에는 전체 context를, 평상시에는 한 줄을 싣습니다. session ID가 없으면 전체 context로 동작합니다.
+
+기존 hook이 지정한 Python에 새 wheel을 설치하면 같은 명령으로 업데이트된 코드를 불러옵니다. SAI가 설정이나 native 신뢰를 자동 변경하지는 않습니다. `profile --mode work --occupation "재무장관"`으로 직무를 추가하고 성격·말투·호칭·기존 관계를 자유롭게 적을 수 있습니다. 프로필 수정은 기존 ON/OFF와 데이터를 유지합니다. 기록 삭제로 이미 host 대화창에 실린 내용을 지우지는 못합니다.
+
 이 파일럿은 두 경로를 제공합니다.
 
 1. `python -m sai chat --backend claude|codex`: SAI 터미널에서 실제 모델 대화. SAI가 각 턴의 상태·context를 직접 준비합니다.

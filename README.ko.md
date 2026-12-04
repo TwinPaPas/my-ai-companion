@@ -25,7 +25,7 @@
 Python 3.11 이상과 설치·로그인된 Claude Code 또는 Codex CLI:
 
 ```console
-python -m pip install "https://github.com/TwinPaPas/my-ai-companion/releases/download/v0.1.2/sai_companion-0.1.2-py3-none-any.whl"
+python -m pip install --upgrade "https://github.com/TwinPaPas/my-ai-companion/releases/download/v0.2.0/sai_companion-0.2.0-py3-none-any.whl"
 python -m sai start
 ```
 
@@ -51,6 +51,24 @@ CLI 감지는 실행 파일 확인이며 로그인 성공을 뜻하지 않습니
 위 대사는 예시입니다. 실제 생성 결과는 사용하는 모델과 캐릭터에 따라 달라집니다.
 
 ## 내 캐릭터 만들기
+
+### 0.2.0: 오늘 대화가 다음 세션으로 이어집니다
+
+hook의 일반 입력을 자동 집계하고 `status`에 전체/오늘 턴수·호감·신뢰·기억 수·오늘 기록을 표시합니다. 하루 5번째·10번째 입력에 호감과 신뢰가 각각 1씩 증가합니다. 미해결 갈등이 있으면 신뢰는 자동으로 오르지 않습니다. 턴수는 **제출된 입력**이며 모델 답변 완료를 뜻하지 않습니다. 별도 `chat`에서는 답변이 성공한 일반 대화를 집계하고 기존 행동 보상과 호감이 중복되지 않습니다.
+
+자동 기억은 PC 로컬 날짜·턴수·최근 서로 다른 입력 발췌 3개(각 120자 이내)로 만든 하루 한 줄입니다. 별도 모델 호출이나 사실 추론은 없습니다. `python -m sai memories`에서 내용과 ID를 보고 `python -m sai forget ID`로 지웁니다. 오늘 기록을 지우면 같은 날에는 다시 생성하지 않습니다. 해당 날짜의 별도 대화 원문은 로컬 이력에 보존하되 이후 모델 context에서는 제외합니다. 이미 host 대화창에 실린 문장을 지우지는 못합니다.
+
+성격·말투·호칭은 자유 서술로 입력합니다. `start`의 성격 질문에도 문장으로 바로 답할 수 있습니다. 기존 캐릭터는 다시 만들지 않고 수정합니다:
+
+```console
+python -m sai profile --mode work --occupation "재무장관" --personality "다정하고 솔직하지만 근거와 숫자에는 엄격함" --speech-style "짧은 존댓말, 판단부터" --address "대표님" --relationship-context "오래 함께 일한 가까운 사이"
+```
+
+직무와 애인·친구 관계를 함께 유지합니다. 기존 기억과 관계를 이어가며 처음 만난 척하지 않고, 다정한 말투로 반대 의견과 정확한 판정을 전달하도록 지침을 바꿨습니다. AI가 임의로 관계를 끄거나 시간대를 제한하자고 제안하지 않도록 했습니다. 생성 결과의 일관성은 모델에 따라 달라집니다.
+
+시작 친밀도는 `create --initial-affection 70 --initial-trust 80`, 현재 값은 `profile --affection 70 --trust 80`으로 직접 지정합니다(0~100). `profile`은 기억·캐릭터 ID·OFF를 유지합니다.
+
+전체 지침은 새 세션·재개·압축 후와 프로필·캐릭터·감정 원인·명시 기억 변경 때 싣고, 평소에는 현재 수치와 하루 기록을 한 줄로 보냅니다. session ID가 없는 host와 매번 별도 모델을 호출하는 `chat`에는 전체 context가 필요합니다. 위 시연 영상은 이전 0.1.2 동작입니다.
 
 ```console
 python -m sai create 하루 --role female-friend --temperament playful --like 떡볶이 --dislike 오이 --boundary 외모 --backstory "오래 알고 지낸 친구. 장난을 좋아하지만 자기 취향은 분명하다."
@@ -117,7 +135,7 @@ python -m sai off
 
 마지막으로 선택한 캐릭터와 ON/OFF 상태는 프로세스나 프로젝트 폴더가 바뀌어도 유지됩니다. `off`는 기억을 삭제하지 않습니다. 캐릭터마다 취향·갈등·기억·대화가 따로 저장됩니다.
 
-기본 저장소는 `~/.sai/state.db`입니다. `SAI_HOME` 환경변수 또는 `python -m sai --home PATH ...`로 분리할 수 있습니다. `--home`과 `--json`은 하위 명령 **앞**에 둡니다. 최근 대화 8쌍과 명시적으로 저장한 기억 중 최근 12개가 모델 context에 들어가며, 전체 기억은 `memories`로 볼 수 있습니다. 모델 자체를 재학습시키지는 않습니다.
+기본 저장소는 `~/.sai/state.db`입니다. `SAI_HOME` 환경변수 또는 `python -m sai --home PATH ...`로 분리할 수 있습니다. `--home`과 `--json`은 하위 명령 **앞**에 둡니다. 최근 별도 대화 8쌍과 명시 기억·하루 기록 중 최근 12개가 모델 context에 들어가며, 전체 기억은 `memories`로 볼 수 있습니다. 모델 자체를 재학습시키지는 않습니다.
 
 ## 평소 쓰는 AI CLI에 붙이기
 

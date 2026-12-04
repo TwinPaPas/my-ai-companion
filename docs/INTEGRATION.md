@@ -29,6 +29,12 @@ Claude configuration uses `command` plus `args` to launch directly without a she
 
 ## Behavior and switching off
 
+In 0.2.0 ordinary enabled hook inputs count automatically and update a dated daily memory of literal user excerpts. Use `/sai status` and `/sai memories` to inspect counts and IDs; `/sai forget ID` removes a note and suppresses recreation for that local day. No extra model request is made. This counts submitted inputs, not completed responses. Known notification wrappers and slash commands are excluded; other host-generated inputs cannot always be distinguished from human input.
+
+`prompt_id`, `turn_id` or `event_id`, scoped to a session, prevents replay. Without an identifier, each delivery counts; identical legitimate messages are not guessed to be duplicates. New/resumed/compacted sessions get full context; routine updates are one line. Profile, character, explicit-memory and mood/concern changes refresh full context. Missing session identity falls back to full context. Deletion updates future SAI context but cannot erase the host's transcript.
+
+`python -m sai profile --mode work --occupation "Finance lead" --relationship-context "Long-time partners"` combines a job with the existing relationship. Free-text `--personality`, `--speech-style` and `--address` guide the voice. Profile edits preserve data and ON/OFF; no global hook change is required. When upgrading an existing installation, use the Python executable already named by its hook configuration.
+
 Each supported event loads the saved active character. With no state store, the hook returns no character context. An exact `/sai act ...` command applies the interaction directly. Natural-language care requires the host model to follow the supplied instructions and call SAI; the hook itself makes no LLM request.
 
 ```console

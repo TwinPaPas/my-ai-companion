@@ -1,7 +1,7 @@
 """A guided first conversation using the existing store and standalone chat."""
 from . import backends
 from .chat import run_chat
-from .engine import checked_text
+from .engine import checked_text, checked_score
 
 
 def choose(prompt, options, default):
@@ -18,6 +18,14 @@ def ask_text(prompt, label, limit, required=False):
             return checked_text(input(prompt + ": "), label, limit, not required)
         except ValueError as exc:
             print(str(exc))
+
+
+def ask_score(label, default):
+    while True:
+        try:
+            return checked_score(int(input(f"{label} (0-100) [{default}]: ").strip() or str(default)), label)
+        except ValueError:
+            print("Enter a whole number from 0 to 100.")
 
 
 def start(store, backend=None):
@@ -65,12 +73,24 @@ def start(store, backend=None):
             print("1) Sweetheart  2) Girl best friend  3) Guy best friend  4) Custom")
             role = ("lover", "female-friend", "male-friend", "custom")[int(choose("Relationship", ("1", "2", "3", "4"), "2")) - 1]
             backstory = ask_text("Your shared background", "backstory", 1000, required=True) if role == "custom" else ""
-            print("1) Playful  2) Warm  3) Blunt (independent of relationship)")
-            temperament = ("playful", "warm", "blunt")[int(choose("Temperament", ("1", "2", "3"), "1")) - 1]
+            print("Personality: 1) Playful  2) Warm  3) Blunt, or describe them in your own words")
+            answer = ask_text("Personality [1]", "personality", 1000) or "1"
+            temperament = {"1": "playful", "2": "warm", "3": "blunt"}.get(answer, "playful")
+            personality = "" if answer in ("1", "2", "3") else answer
             like = ask_text("Something they like (optional)", "like", 100)
             dislike = ask_text("Something they dislike (optional)", "dislike", 100)
+            speech_style = ask_text("How they speak (optional)", "speech style", 1000)
+            address = ask_text("What they call you (optional)", "address", 100)
+            mode = choose("Mode: companion or work", ("companion", "work"), "companion")
+            occupation = ask_text("Their job or responsibility (optional)", "occupation", 1000)
+            relationship_context = ask_text("How you already know each other (optional)", "relationship context", 1000)
+            affection = ask_score("Starting affection", 25)
+            trust = ask_score("Starting trust", 40)
             selected = store.create(name, role, temperament, likes=[like] if like else [],
-                                    dislikes=[dislike] if dislike else [], backstory=backstory)
+                                    dislikes=[dislike] if dislike else [], backstory=backstory,
+                                    personality=personality, speech_style=speech_style, address=address,
+                                    mode=mode, occupation=occupation, relationship_context=relationship_context,
+                                    initial_affection=affection, initial_trust=trust)
         else:
             selected = store.use(selected["id"])
     except (EOFError, KeyboardInterrupt):

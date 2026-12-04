@@ -6,7 +6,7 @@ import sys
 
 from .context import build_context
 from .demo import demo
-from .engine import ACTIONS, ROLES, TEMPERAMENTS
+from .engine import ACTIONS, ROLES, TEMPERAMENTS, PROFILE_TEXT
 from .hooks import handle_hook, hook_config
 from .store import Store
 from . import __version__
@@ -28,6 +28,15 @@ def parser():
     for arg in ("like", "dislike", "boundary"):
         c.add_argument("--" + arg, action="append", default=[])
     c.add_argument("--backstory", default="")
+    profile = sub.add_parser("profile", help="Read or edit the selected character without losing memories")
+    for command in (c, profile):
+        for field in PROFILE_TEXT:
+            command.add_argument("--" + field.replace("_", "-"), default="" if command is c else None)
+        command.add_argument("--mode", choices=["companion", "work"], default="companion" if command is c else None)
+    c.add_argument("--initial-affection", type=int, default=25)
+    c.add_argument("--initial-trust", type=int, default=40)
+    profile.add_argument("--affection", type=int)
+    profile.add_argument("--trust", type=int)
     for command, help_text in [("list", "List your characters"), ("status", "See how your character is doing"), ("off", "Turn off roleplay, keeping memories"),
                                ("context", "Show the current character context"), ("memories", "Read saved memories"), ("demo", "Try a scripted demo without model calls"),
                                ("hook", "AI CLI lifecycle hook")]:
@@ -67,7 +76,17 @@ def render(value):
                  f"Shared experience: {value['xp']} · {value['stage']}"]
         if value["concern"]:
             lines.append("Still on their mind: " + value["concern"])
+        lines.append(f"Conversation turns: {value.get('conversation_turns', 0)} / Today: {value.get('turns_today', 0)}")
+        if "memory_count" in value:
+            lines.append(f"Saved memories: {value['memory_count']} · sai memories / sai forget ID")
+        if value.get("daily_memory"):
+            lines.append("Today's note: " + value["daily_memory"]["text"])
+        for field in ("mode", *PROFILE_TEXT):
+            if value.get(field):
+                lines.append(field.replace("_", " ").title() + ": " + value[field])
         return "\n".join(lines)
+    if isinstance(value, dict) and "text" in value and "id" in value:
+        return f"{value['id']} [{value.get('source', 'explicit')}] {value['text']}"
     if isinstance(value, list):
         return "\n\n".join(render(v) for v in value) or "Nothing here yet."
     return json.dumps(value, ensure_ascii=False, indent=2)
@@ -88,7 +107,11 @@ def main(argv=None):
             return start(store, args.backend)
         elif cmd == "create":
             value = store.create(args.name, args.role, args.temperament, likes=args.like,
-                                 dislikes=args.dislike, boundaries=args.boundary, backstory=args.backstory)
+                                 dislikes=args.dislike, boundaries=args.boundary, backstory=args.backstory,
+                                 **{key: getattr(args, key) for key in (*PROFILE_TEXT, "mode", "initial_affection", "initial_trust")})
+        elif cmd == "profile":
+            value = store.profile(**{key: getattr(args, key) for key in (*PROFILE_TEXT, "mode", "affection", "trust")
+                                     if getattr(args, key) is not None})
         elif cmd in ("status", "list", "off", "memories"):
             value = getattr(store, cmd)()
         elif cmd == "use":

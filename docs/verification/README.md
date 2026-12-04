@@ -1,5 +1,16 @@
 # Verification — SAI pilots
 
+## 0.2.0 continuity and working relationships
+
+- Final reviewed suite: **92 PASS**. The nine added regressions cover legacy replay, cross-character command output, OFF/error cache recovery, Windows CRLF, internal native-call pollution, atomic history/day-note commit, relationship progression, forgotten-day context filtering and date rollover display.
+- Final [installed package](package-0.2.0.json) and [native continuity check](continuity-0.2.0-20261205-031125.json) both PASS for wheel SHA256 `085df5f95fb04896020c177079516afeb174a00ba0fafd8202e853a5cb30d385`. The corrected timestamp fixture is recalled as December 4; the model keeps warm language while stating the numerical deficit, and real native input count increases by four.
+
+- Local functional suite reached 83 PASS before final review: automatic prompt counting/replay, inspectable daily note/deletion, legacy state, free profiles, work mode, starting scores, compact context and session refresh.
+- [Initial installed wheel](package-0.2.0-initial.json): installed outside the checkout with an interpreter path containing spaces; real Claude native character/memory/OFF observed. This report applies to the earlier wheel hash, before the review correction pass.
+- [Initial continuity verification](continuity-0.2.0-20261205-025802.json): 10 distinct installed hook inputs increased affection 25→27 and trust 40→42, created one daily memory, and used update lines of 350–418 characters versus 5,513 for the full synthetic profile. These are character lengths, **not measured token counts or billing savings**.
+- Four actual Claude native prompts increased the stored input count by four. A fresh session retrieved both facts from a controlled prior-day note. A combined work/lover profile retained warmth while rejecting false arithmetic, without an unsolicited acting disclaimer in that small sample. A direct identity question received an AI answer.
+- Prior-day timestamps are synthetic; no elapsed-day retention claim. Hook counts are submitted inputs, not completed responses. Native Codex activation remains unverified. Subjective relationship quality and long-term consistency remain user evaluations.
+
 ## 0.1.2 guided start and everyday dialogue
 
 - Local suite: 65 tests PASS after independent review corrections. Guided start exercises creation, resuming OFF, switching characters, preserved memories, cancellation and invalid executable handling. Source-prompt/reply provenance is checked against the real recording.

@@ -39,7 +39,7 @@ def main():
             guided = [str(python), "-m", "sai", "--home", str(base / "guided state")]
             guided_env = dict(os.environ, PYTHONUTF8="1", SAI_CLAUDE_BIN=str(python))
             opened = subprocess.run(guided + ["start", "--backend", "claude"],
-                                    input="\ud558\ub8e8\n\n\nnoodles\ncucumber\n/quit\n", env=guided_env, **kwargs)
+                                    input="\ud558\ub8e8\n\n\nnoodles\ncucumber\n\n\n\n\n\n\n\n/quit\n", env=guided_env, **kwargs)
             assert opened.returncode == 0, "installed guided start failed"
             state = subprocess.run(guided + ["--json", "status"], **kwargs)
             created_from_start = json.loads(state.stdout)

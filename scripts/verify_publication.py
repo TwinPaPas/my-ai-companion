@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tomllib
 import urllib.request
 
 
@@ -21,11 +22,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sha", required=True)
     parser.add_argument("--asset-dir", type=Path, help="Read-only location of the tested release artifacts")
+    parser.add_argument("--version", help="Release version; defaults to pyproject.toml")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     asset_dir = args.asset_dir or root / "dist"
-    repo, version = "TwinPaPas/my-ai-companion", "0.1.2"
-    destination = root / "docs/verification" / ("publication-0.1.2-" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".json")
+    repo = "TwinPaPas/my-ai-companion"
+    version = args.version or tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    destination = root / "docs/verification" / (f"publication-{version}-" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".json")
     report = {"at_utc": datetime.now(timezone.utc).isoformat(), "status": "RUNNING", "source_sha": args.sha, "artifacts": []}
     try:
         assert api(f"repos/{repo}")["visibility"] == "public"
@@ -45,8 +48,9 @@ def main():
         remote = api(f"repos/{repo}/contents/README.md?ref={args.sha}")
         readme = base64.b64decode(remote["content"]).decode("utf-8").replace("\r\n", "\n")
         assert readme == (root / "README.md").read_text(encoding="utf-8").replace("\r\n", "\n")
-        expected = [f"sai_companion-{version}-py3-none-any.whl", f"sai-{version}-everyday.mp4",
-                    f"sai-{version}-everyday.gif", f"sai-{version}-everyday-poster.png"]
+        expected = [f"sai_companion-{version}-py3-none-any.whl"]
+        if version == "0.1.2":
+            expected += [f"sai-{version}-everyday.mp4", f"sai-{version}-everyday.gif", f"sai-{version}-everyday-poster.png"]
         assets = {a["name"]: a for a in release["assets"]}
         for name in expected:
             local = (asset_dir / name).read_bytes()
@@ -57,7 +61,7 @@ def main():
             assert digest == hashlib.sha256(local).hexdigest(), name + ": hash mismatch"
             report["artifacts"].append({"name": name, "sha256": digest, "bytes": len(downloaded), "public_download": True})
         report["status"] = "PASS"
-        report["download_count_note"] = "These four verification downloads are maintainer activity, not adoption."
+        report["download_count_note"] = "Verification downloads are maintainer activity, not adoption."
     except Exception as exc:
         report["status"], report["error"] = "FAIL", str(exc)
     destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

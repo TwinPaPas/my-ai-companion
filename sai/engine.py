@@ -9,11 +9,13 @@ import uuid
 ROLES = ("lover", "female-friend", "male-friend", "custom")
 TEMPERAMENTS = ("playful", "warm", "blunt")
 ACTIONS = ("feed", "water", "play", "rest", "gift", "tease", "apologize", "comfort", "talk")
+PROFILE_TEXT = ("personality", "speech_style", "address", "occupation", "relationship_context")
 
 
 def checked_text(value: str, label: str, limit: int = 1000, empty: bool = True) -> str:
     if not isinstance(value, str) or len(value) > limit:
         raise ValueError(f"{label}: expected text of at most {limit} characters")
+    value = value.replace("\r\n", "\n")
     if any(ord(c) < 32 and c not in "\n\t" for c in value):
         raise ValueError(f"{label}: control characters are not allowed")
     value = value.strip()
@@ -22,7 +24,44 @@ def checked_text(value: str, label: str, limit: int = 1000, empty: bool = True) 
     return value
 
 
-def new_character(name, role, temperament="playful", likes=(), dislikes=(), boundaries=(), backstory=""):
+def checked_score(value, label):
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 100:
+        raise ValueError(f"{label}: expected an integer from 0 to 100")
+    return value
+
+
+def profile_values(changes):
+    result = {}
+    for key, value in changes.items():
+        if key in PROFILE_TEXT:
+            result[key] = checked_text(value, key, 1000 if key != "address" else 100)
+        elif key == "mode" and value in ("companion", "work"):
+            result[key] = value
+        elif key in ("affection", "trust"):
+            result[key] = checked_score(value, key)
+        else:
+            raise ValueError("Unknown profile field or mode: " + key)
+    return result
+
+
+def relationship_stage(state):
+    if state["xp"] >= 30:
+        return "shared-history"
+    if state["xp"] >= 10 or state.get("relationship_context") or (state["affection"] >= 60 and state["trust"] >= 60):
+        return "familiar"
+    return "getting-to-know-you"
+
+
+def refresh_relationship(state):
+    state["stage"] = relationship_stage(state)
+    state["mood"] = ("angry" if state["irritation"] >= 60 else "sulking" if state["concern"]
+                     else "tired" if state["needs"]["fatigue"] >= 80 else "comfortable"
+                     if state["stage"] != "getting-to-know-you" else "curious")
+
+
+def new_character(name, role, temperament="playful", likes=(), dislikes=(), boundaries=(), backstory="",
+                  personality="", speech_style="", address="", occupation="", relationship_context="",
+                  mode="companion", initial_affection=25, initial_trust=40):
     name = checked_text(name, "name", 60, False)
     if role not in ROLES or temperament not in TEMPERAMENTS:
         raise ValueError("Unknown role or temperament")
@@ -34,7 +73,10 @@ def new_character(name, role, temperament="playful", likes=(), dislikes=(), boun
         if isinstance(values, str) or len(values) > 12:
             raise ValueError(f"{label}: provide up to 12 separate entries")
         tastes[label] = list(dict.fromkeys(checked_text(v, label, 100, False) for v in values))
-    return {
+    profile = profile_values(dict(personality=personality, speech_style=speech_style, address=address,
+                                  occupation=occupation, relationship_context=relationship_context, mode=mode,
+                                  affection=initial_affection, trust=initial_trust))
+    state = {
         "id": uuid.uuid4().hex[:12], "name": name, "role": role,
         "temperament": temperament, "backstory": backstory, **tastes,
         "needs": {"hunger": 25, "thirst": 25, "boredom": 25, "fatigue": 15},
@@ -42,6 +84,9 @@ def new_character(name, role, temperament="playful", likes=(), dislikes=(), boun
         "xp": 0, "stage": "getting-to-know-you", "updated_at": time.time(),
         "last_reward": {}, "reward_day": "", "rewards_today": 0,
     }
+    state.update(profile)
+    refresh_relationship(state)
+    return state
 
 
 def apply_action(state, action, detail="", now=None):
@@ -116,11 +161,6 @@ def apply_action(state, action, detail="", now=None):
         s["rewards_today"] += 1
         s["last_reward"][reward_key] = now
         s["last_reward"] = dict(sorted(s["last_reward"].items(), key=lambda x: x[1])[-30:])
-    s["stage"] = "familiar" if s["xp"] >= 10 else "getting-to-know-you"
-    if s["xp"] >= 30:
-        s["stage"] = "shared-history"
-    s["mood"] = ("angry" if s["irritation"] >= 60 else "sulking" if s["concern"]
-                 else "tired" if s["needs"]["fatigue"] >= 80 else "comfortable" if s["xp"] >= 10
-                 else "curious")
+    refresh_relationship(s)
     return s, {"accepted": accepted, "reason": reason, "action": action,
                "detail": detail, "mood": s["mood"]}

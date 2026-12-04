@@ -1,3 +1,4 @@
+Machine-specific profile path redacted on 2026-12-05; original retained in the owner backup.
 Historical successful commands, 2026-11-20 KST.
 These are execution evidence, not a scheduled cleanup or a request to rerun.
 Both commands used the existing PowerShell exec tool with tty=true.
@@ -6,7 +7,7 @@ No -Recurse, -Force, policy/config edits, alternate tool, or encoded command was
 Command 1: exit 0; one 241-byte bytecode file absent after deletion.
 
 $ErrorActionPreference='Stop'
-$cacheFile='C:\Users\Zion_21\.codex\worktrees\dc42\ai_sai\sai\__pycache__\__main__.cpython-313.pyc'
+$cacheFile='<USERPROFILE>\.codex\worktrees\dc42\ai_sai\sai\__pycache__\__main__.cpython-313.pyc'
 $cacheItem=Get-Item -LiteralPath $cacheFile
 if($cacheItem.PSIsContainer -or ($cacheItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Expected an ordinary cache file'}
 if((Get-FileHash -LiteralPath $cacheFile).Hash -ne '197D147BA953CD7C9FC74FEFA54728FD7DA624A8249AE078701A7BC20A1427EC'){throw 'Cache content changed'}
@@ -16,7 +17,7 @@ Remove-Item -LiteralPath $cacheFile -ErrorAction Stop
 Command 2: exit 0; 27 files / 281675 bytes deleted.
 
 $ErrorActionPreference='Stop'
-$cleanupRoot='C:\Users\Zion_21\.codex\worktrees\dc42\ai_sai'
+$cleanupRoot='<USERPROFILE>\.codex\worktrees\dc42\ai_sai'
 $reviewBackup='E:\blueurban_backup\sai-0.1.2-20261120\review-records'
 $exactFiles=[ordered]@{
 'build\lib\sai\backends.py'=4296

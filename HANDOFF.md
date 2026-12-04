@@ -1,4 +1,18 @@
-# SAI handoff — current release 0.1.2, 2026-11-20 (KST)
+12/5 C:\invest 스레드에 프로젝트 범위로 붙여 처음 실제로 썼다
+
+# SAI 0.2.0 upgrade — 2026-12-05 (KST)
+
+- Owner requested version upgrade/publication, then specified hook conversation accumulation, inspectable/deletable daily memories, free-text profiles, combined work/relationship roles, starting scores and compact context. Later clarification requires natural continuity, with warmth and rigorous disagreement together; no volunteered acting disclaimer or unsolicited mode/timing decision.
+- Implementation and the review correction pass are recorded in `docs/progress-0.2.0.md`. Local suite: 92 PASS. Final installed package and actual Claude native continuity/OFF checks PASS for wheel SHA256 `085df5f95fb04896020c177079516afeb174a00ba0fafd8202e853a5cb30d385`; publication evidence is recorded separately once confirmed.
+- First native-Claude sample retrieved a timestamp-controlled prior-day note, counted actual native inputs, retained warmth while rejecting false arithmetic, and answered an identity question as AI. This is a limited synthetic sample, not elapsed-day retention or a guarantee of tone.
+- Daily note deletion suppresses same-date recreation and excludes that date's standalone history from future model context, while retaining the local archive. OFF, schema-1 data and explicit memories are preserved. Native Codex activation remains unverified.
+- The live installation initially contained an existing character in OFF state. The update preserves that saved choice and does not assign new personal profile values or initial intimacy.
+- Backups are under `E:\blueurban_backup\sai-0.2.0-20261205`: verified source bundle, live SQLite snapshot with matching logical content/integrity, and the original historical cleanup evidence before profile-path redaction. Original untracked performance records in the main checkout remain untouched.
+- Existing historical releases, media and failed verification evidence remain available. Work from `C:\ai_sai`; see current release/evidence before rerunning work.
+
+---
+
+# Historical SAI handoff — release 0.1.2, 2026-11-20 (KST)
 
 ## Current status (supersedes the historical section below)
 

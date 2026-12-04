@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "files_checked": 90,
+  "scope": "heuristic check of tracked/unignored source; not a guarantee of absence of secrets",
+  "findings": [
+    {
+      "file": "docs/verification/cleanup-0.1.2-20261120-command.txt",
+      "reason": "possible credential or personal machine path; inspect locally"
+    }
+  ]
+}

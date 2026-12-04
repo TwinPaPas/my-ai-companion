@@ -33,7 +33,7 @@ Detailed versions, evidence and limits are in the [verification record](docs/ver
 Python 3.11 or later, plus an installed and signed-in Claude Code or Codex CLI:
 
 ```console
-python -m pip install "https://github.com/TwinPaPas/my-ai-companion/releases/download/v0.1.2/sai_companion-0.1.2-py3-none-any.whl"
+python -m pip install --upgrade "https://github.com/TwinPaPas/my-ai-companion/releases/download/v0.2.0/sai_companion-0.2.0-py3-none-any.whl"
 python -m sai start
 ```
 
@@ -57,6 +57,22 @@ Ari > The flowers are lovely. But we still need to talk about earlier.
 These are sample lines. Live dialogue depends on the model and character.
 
 ## Meet your character
+
+### New in 0.2.0: pick up where you left off
+
+Ordinary hook inputs now accumulate automatically. `status` shows total/today user turns, affection/trust, memory count and today's note. Every fifth input, up to twice per local calendar day, adds one affection and one trust; unresolved hurt prevents automatic trust gain. These are submitted inputs, not proof of a completed model reply. Standalone successful ordinary replies also count, without duplicating their existing affection reward.
+
+One daily memory contains the date, turn count and the latest three distinct user-text excerpts (up to 120 characters each), with **no extra model call or inferred facts**. Read its ID/text with `sai memories`; remove it with `sai forget ID`. Deleting today's note suppresses recreation for that day. The day's standalone transcript stays in your local archive but is excluded from future model context. SAI cannot retract text already in a host transcript. Explicit memories remain separate.
+
+Personality now accepts a sentence directly in `start`. Free-text voice, address and an existing relationship are supported too. Edit an existing character without losing memories or changing OFF:
+
+```console
+python -m sai profile --mode work --occupation "Finance lead" --personality "Warm, candid, rigorous about evidence" --speech-style "Concise; judgment first" --address "Alex" --relationship-context "Long-time close partners"
+```
+
+Work and a lover/friend relationship can coexist. The guidance preserves continuity and warmth during disagreement, without unsolicited acting commentary or proposals to switch the relationship off. Model responses still vary. Set starting scores with `create --initial-affection 70 --initial-trust 80`, or current scores with `profile --affection 70 --trust 80` (0–100).
+
+Hooks send full guidance at session start/resume/compaction and after profile, character, mood/concern or explicit-memory changes. Routine progression uses one escaped update line. Hosts without session IDs and independent standalone model calls need full context. [Release notes](docs/releases/0.2.0.md). The video above demonstrates **0.1.2**.
 
 Prefer explicit commands or more customization? The original commands remain available:
 
@@ -127,7 +143,7 @@ python -m sai off
 
 Your selected character and ON/OFF setting survive process restarts and changes of project folder. `off` keeps memories intact. Each character has separate tastes, concerns, memories and conversation history.
 
-State is stored in `~/.sai/state.db`. Use `SAI_HOME` or `python -m sai --home PATH ...` for a separate store. Put `--home` and `--json` **before** the subcommand. Context includes the last 8 dialogue pairs and the latest 12 explicit memories; `memories` shows all stored memories. This does not retrain a model.
+State is stored in `~/.sai/state.db`. Use `SAI_HOME` or `python -m sai --home PATH ...` for a separate store. Put `--home` and `--json` **before** the subcommand. Context includes the last 8 standalone dialogue pairs and the latest 12 explicit/daily memories; `memories` shows all stored memories. This does not retrain a model.
 
 ## Bring SAI into your usual AI CLI
 
